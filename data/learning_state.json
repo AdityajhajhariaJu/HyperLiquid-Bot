@@ -1,0 +1,287 @@
+{
+  "weights": {
+    "ema_crossover": 0.45863861304509895,
+    "rsi_mean_reversion": 0.022935779816513773,
+    "bollinger_breakout": 0.022935779816513773,
+    "vwap_reversion": 0.4954898273218735
+  },
+  "metrics": {
+    "vwap_reversion": {
+      "total_pnl": 0.030000000000000047,
+      "wins": 58,
+      "losses": 84,
+      "total_trades": 142,
+      "recent_trades": [
+        {
+          "pnl_pct": -0.0006,
+          "pnl_usd": -0.02,
+          "timestamp": 1770505003.5730515
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770505003.7139926
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770505072.0953736
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770505072.2266173
+        },
+        {
+          "pnl_pct": -0.0002,
+          "pnl_usd": -0.01,
+          "timestamp": 1770505143.5818734
+        },
+        {
+          "pnl_pct": -0.0004,
+          "pnl_usd": -0.01,
+          "timestamp": 1770505143.728528
+        },
+        {
+          "pnl_pct": 0.0009,
+          "pnl_usd": 0.04,
+          "timestamp": 1770505212.998208
+        },
+        {
+          "pnl_pct": 0.0006,
+          "pnl_usd": 0.02,
+          "timestamp": 1770505213.3032932
+        },
+        {
+          "pnl_pct": -0.0002,
+          "pnl_usd": -0.01,
+          "timestamp": 1770505281.5988927
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770505281.7338395
+        },
+        {
+          "pnl_pct": -0.0002,
+          "pnl_usd": -0.01,
+          "timestamp": 1770505350.0722578
+        },
+        {
+          "pnl_pct": 0.0009,
+          "pnl_usd": 0.03,
+          "timestamp": 1770505414.7289221
+        },
+        {
+          "pnl_pct": -0.0,
+          "pnl_usd": -0.0,
+          "timestamp": 1770505483.9227514
+        },
+        {
+          "pnl_pct": 0.0003,
+          "pnl_usd": 0.01,
+          "timestamp": 1770505548.6591148
+        },
+        {
+          "pnl_pct": 0.0008,
+          "pnl_usd": 0.02,
+          "timestamp": 1770505614.3279629
+        },
+        {
+          "pnl_pct": -0.0012,
+          "pnl_usd": -0.05,
+          "timestamp": 1770530858.8320062
+        },
+        {
+          "pnl_pct": 0.0004,
+          "pnl_usd": 0.02,
+          "timestamp": 1770530923.3280864
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770530988.046441
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770531055.8387938
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770531120.0524874
+        },
+        {
+          "pnl_pct": -0.0006,
+          "pnl_usd": -0.02,
+          "timestamp": 1770531187.2249768
+        },
+        {
+          "pnl_pct": 0.0018,
+          "pnl_usd": 0.08,
+          "timestamp": 1770531251.935334
+        },
+        {
+          "pnl_pct": -0.0003,
+          "pnl_usd": -0.01,
+          "timestamp": 1770531317.7285662
+        },
+        {
+          "pnl_pct": -0.0006,
+          "pnl_usd": -0.02,
+          "timestamp": 1770531385.6413074
+        },
+        {
+          "pnl_pct": -0.0005,
+          "pnl_usd": -0.02,
+          "timestamp": 1770531450.0398858
+        },
+        {
+          "pnl_pct": -0.0004,
+          "pnl_usd": -0.02,
+          "timestamp": 1770531518.3483841
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770531582.966783
+        },
+        {
+          "pnl_pct": -0.0003,
+          "pnl_usd": -0.01,
+          "timestamp": 1770531647.191528
+        },
+        {
+          "pnl_pct": -0.0005,
+          "pnl_usd": -0.02,
+          "timestamp": 1770531714.7482238
+        },
+        {
+          "pnl_pct": 0.0002,
+          "pnl_usd": 0.01,
+          "timestamp": 1770531781.3285584
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770531848.782353
+        },
+        {
+          "pnl_pct": 0.0006,
+          "pnl_usd": 0.02,
+          "timestamp": 1770531913.9542763
+        },
+        {
+          "pnl_pct": -0.0,
+          "pnl_usd": -0.0,
+          "timestamp": 1770531978.399668
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532045.3999083
+        },
+        {
+          "pnl_pct": -0.0003,
+          "pnl_usd": -0.01,
+          "timestamp": 1770532110.2586658
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532178.9148529
+        },
+        {
+          "pnl_pct": 0.0004,
+          "pnl_usd": 0.01,
+          "timestamp": 1770532245.0382073
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532309.3520157
+        },
+        {
+          "pnl_pct": -0.0,
+          "pnl_usd": -0.0,
+          "timestamp": 1770532376.0778975
+        },
+        {
+          "pnl_pct": 0.0001,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532440.7134635
+        },
+        {
+          "pnl_pct": -0.0,
+          "pnl_usd": -0.0,
+          "timestamp": 1770532507.5083354
+        },
+        {
+          "pnl_pct": 0.0004,
+          "pnl_usd": 0.02,
+          "timestamp": 1770532571.9199212
+        },
+        {
+          "pnl_pct": -0.0006,
+          "pnl_usd": -0.02,
+          "timestamp": 1770532636.8701143
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532704.7844834
+        },
+        {
+          "pnl_pct": -0.0003,
+          "pnl_usd": -0.01,
+          "timestamp": 1770532769.0655088
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770532837.2240078
+        },
+        {
+          "pnl_pct": -0.0002,
+          "pnl_usd": -0.01,
+          "timestamp": 1770532901.436511
+        },
+        {
+          "pnl_pct": 0.0005,
+          "pnl_usd": 0.02,
+          "timestamp": 1770532966.0822568
+        },
+        {
+          "pnl_pct": 0.0003,
+          "pnl_usd": 0.01,
+          "timestamp": 1770533033.8771362
+        },
+        {
+          "pnl_pct": 0.0,
+          "pnl_usd": 0.0,
+          "timestamp": 1770533098.4904244
+        }
+      ]
+    },
+    "ema_crossover": {
+      "total_pnl": 0.0,
+      "wins": 1,
+      "losses": 1,
+      "total_trades": 2,
+      "recent_trades": [
+        {
+          "pnl_pct": 0.0003,
+          "pnl_usd": 0.01,
+          "timestamp": 1770500973.1893382
+        },
+        {
+          "pnl_pct": -0.0003,
+          "pnl_usd": -0.01,
+          "timestamp": 1770501063.1231205
+        }
+      ]
+    }
+  },
+  "trade_count": 35
+}

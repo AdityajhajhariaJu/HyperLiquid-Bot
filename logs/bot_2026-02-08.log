@@ -1,0 +1,528 @@
+2026-02-08 06:06:57 | INFO     | __main__:main | ============================================================
+2026-02-08 06:06:57 | INFO     | __main__:main |  HYPERLIQUID AUTONOMOUS TRADING BOT
+2026-02-08 06:06:57 | INFO     | __main__:main |  Mode: MAINNET
+2026-02-08 06:06:57 | INFO     | __main__:main |  Max leverage: 8x
+2026-02-08 06:06:57 | INFO     | __main__:main |  Max position: 15% of equity
+2026-02-08 06:06:57 | INFO     | __main__:main |  Max daily DD: 5%
+2026-02-08 06:06:57 | INFO     | __main__:main |  Strategies: ema_crossover, rsi_mean_reversion, bollinger_breakout, vwap_reversion
+2026-02-08 06:06:57 | INFO     | __main__:main |  Assets: BTC, ETH, SOL, DOGE, ARB, AVAX, LINK, BNB, XRP, SHIB, DOT, UNI, ATOM, APT
+2026-02-08 06:06:57 | INFO     | __main__:main | ============================================================
+2026-02-08 06:06:57 | INFO     | core.engine:__init__ | ============================================================
+2026-02-08 06:06:57 | INFO     | core.engine:__init__ | HYPERLIQUID TRADING BOT — INITIALIZING
+2026-02-08 06:06:57 | INFO     | core.engine:__init__ | ============================================================
+2026-02-08 06:06:59 | INFO     | core.order_executor:_init_sdk | Order executor initialized on MAINNET for 0x5368D4BfCb66C518E7948d5844CF0B5c58b9D2c2
+2026-02-08 06:06:59 | INFO     | core.risk_manager:__init__ | RiskManager initialized
+2026-02-08 06:06:59 | INFO     | core.learning:_load_state | Learning state restored (41 trades in history)
+2026-02-08 06:06:59 | INFO     | core.learning:__init__ | LearningModule initialized (enabled=True)
+2026-02-08 06:06:59 | INFO     | core.state_manager:_load_state | State restored from disk (last heartbeat 24738s ago)
+2026-02-08 06:06:59 | INFO     | strategies.signals:create_strategies | Strategy loaded: ema_crossover (weight=0.3, assets=['ATOM', 'BNB', 'BTC', 'DOT', 'ETH', 'LINK', 'SHIB', 'SOL', 'UNI', 'XRP'])
+2026-02-08 06:06:59 | INFO     | strategies.signals:create_strategies | Strategy loaded: rsi_mean_reversion (weight=0.25, assets=['BTC', 'ETH', 'SOL', 'AVAX'])
+2026-02-08 06:06:59 | INFO     | strategies.signals:create_strategies | Strategy loaded: bollinger_breakout (weight=0.25, assets=['BTC', 'ETH', 'SOL', 'LINK'])
+2026-02-08 06:06:59 | INFO     | strategies.signals:create_strategies | Strategy loaded: vwap_reversion (weight=0.2, assets=['AVAX', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETH', 'LINK', 'SOL', 'XRP'])
+2026-02-08 06:06:59 | INFO     | core.engine:__init__ | Engine initialized with 4 strategies
+2026-02-08 06:06:59 | INFO     | core.engine:__init__ | Managed positions restored: []
+2026-02-08 06:06:59 | INFO     | core.engine:run | ============================================================
+2026-02-08 06:06:59 | INFO     | core.engine:run | TRADING ENGINE STARTED
+2026-02-08 06:06:59 | INFO     | core.engine:run | Tick interval: 30s
+2026-02-08 06:06:59 | INFO     | core.engine:run | Testnet: False
+2026-02-08 06:06:59 | INFO     | core.engine:run | ============================================================
+2026-02-08 06:06:59 | INFO     | core.engine:run | Starting equity: $96.11
+2026-02-08 06:07:01 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:07:04 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.33) — Price below VWAP (dev=-0.0200, VWAP=1.37)
+2026-02-08 06:07:04 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:07:05 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:07:06 | INFO     | core.order_executor:place_market_order | Market BUY 7.806900 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:07:07 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:07:08 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:07:08 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:07:08 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.4% | rsi_mean_reversion: 3.3% | bollinger_breakout: 3.3% | vwap_reversion: 63.0%
+2026-02-08 06:07:38 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.05 (-0.12%)
+2026-02-08 06:07:38 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.05 (-0.12%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:07:38 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:07:38 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.33) — Price below VWAP (dev=-0.0200, VWAP=1.37)
+2026-02-08 06:07:38 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.4% | rsi_mean_reversion: 3.3% | bollinger_breakout: 3.3% | vwap_reversion: 63.0%
+2026-02-08 06:08:09 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:08:09 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.33) — Price below VWAP (dev=-0.0200, VWAP=1.37)
+2026-02-08 06:08:09 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:08:09 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:08:10 | INFO     | core.order_executor:place_market_order | Market BUY 7.821200 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:08:11 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:08:12 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:08:12 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:08:12 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.5% | rsi_mean_reversion: 3.3% | bollinger_breakout: 3.3% | vwap_reversion: 63.0%
+2026-02-08 06:08:43 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.02 (0.04%)
+2026-02-08 06:08:43 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.02 (0.04%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:08:43 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:08:43 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.33) — Price below VWAP (dev=-0.0200, VWAP=1.37)
+2026-02-08 06:08:43 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.4% | rsi_mean_reversion: 3.3% | bollinger_breakout: 3.3% | vwap_reversion: 63.1%
+2026-02-08 06:09:13 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:09:13 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.33) — Price below VWAP (dev=-0.0200, VWAP=1.37)
+2026-02-08 06:09:13 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:09:14 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:09:15 | INFO     | core.order_executor:place_market_order | Market BUY 7.816800 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:09:16 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:09:17 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:09:17 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:09:17 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.3% | rsi_mean_reversion: 3.2% | bollinger_breakout: 3.2% | vwap_reversion: 63.2%
+2026-02-08 06:09:48 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.01%)
+2026-02-08 06:09:48 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.01%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:09:49 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:09:51 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.34) — Price below VWAP (dev=-0.0202, VWAP=1.37)
+2026-02-08 06:09:51 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.4% | rsi_mean_reversion: 3.2% | bollinger_breakout: 3.2% | vwap_reversion: 63.2%
+2026-02-08 06:10:21 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:10:21 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.34) — Price below VWAP (dev=-0.0202, VWAP=1.37)
+2026-02-08 06:10:21 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:10:22 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:10:23 | INFO     | core.order_executor:place_market_order | Market BUY 7.811600 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:10:24 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:10:25 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:10:25 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:10:25 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.5% | rsi_mean_reversion: 3.2% | bollinger_breakout: 3.2% | vwap_reversion: 63.1%
+2026-02-08 06:10:55 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:10:55 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:10:55 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:10:55 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.34) — Price below VWAP (dev=-0.0202, VWAP=1.37)
+2026-02-08 06:10:55 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.5% | rsi_mean_reversion: 3.2% | bollinger_breakout: 3.2% | vwap_reversion: 63.1%
+2026-02-08 06:11:26 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:11:26 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.34) — Price below VWAP (dev=-0.0202, VWAP=1.37)
+2026-02-08 06:11:26 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:11:26 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:11:27 | INFO     | core.order_executor:place_market_order | Market BUY 7.815100 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:11:28 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:11:29 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:11:29 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:11:29 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.6% | rsi_mean_reversion: 3.2% | bollinger_breakout: 3.2% | vwap_reversion: 63.1%
+2026-02-08 06:12:00 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:12:00 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:12:00 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:12:00 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.34) — Price below VWAP (dev=-0.0202, VWAP=1.37)
+2026-02-08 06:12:00 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.6% | rsi_mean_reversion: 3.1% | bollinger_breakout: 3.1% | vwap_reversion: 63.1%
+2026-02-08 06:12:32 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:12:33 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.32) — Price below VWAP (dev=-0.0198, VWAP=1.37)
+2026-02-08 06:12:33 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:12:34 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:12:35 | INFO     | core.order_executor:place_market_order | Market BUY 7.811600 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:12:35 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:12:36 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:12:36 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:12:36 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.6% | rsi_mean_reversion: 3.1% | bollinger_breakout: 3.1% | vwap_reversion: 63.2%
+2026-02-08 06:13:07 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.06%)
+2026-02-08 06:13:07 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.06%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:13:07 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:13:07 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.32) — Price below VWAP (dev=-0.0198, VWAP=1.37)
+2026-02-08 06:13:07 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 31.2% | rsi_mean_reversion: 3.1% | bollinger_breakout: 3.1% | vwap_reversion: 62.6%
+2026-02-08 06:13:37 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:13:37 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.32) — Price below VWAP (dev=-0.0198, VWAP=1.37)
+2026-02-08 06:13:37 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:13:38 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:13:39 | INFO     | core.order_executor:place_market_order | Market BUY 7.815400 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:13:40 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:13:41 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:13:41 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:13:41 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 31.7% | rsi_mean_reversion: 3.1% | bollinger_breakout: 3.1% | vwap_reversion: 62.1%
+2026-02-08 06:14:11 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.08 (0.18%)
+2026-02-08 06:14:11 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.08 (0.18%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:14:11 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:14:11 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.32) — Price below VWAP (dev=-0.0198, VWAP=1.37)
+2026-02-08 06:14:11 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 31.3% | rsi_mean_reversion: 3.1% | bollinger_breakout: 3.1% | vwap_reversion: 62.5%
+2026-02-08 06:14:42 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:14:43 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.32) — Price below VWAP (dev=-0.0198, VWAP=1.37)
+2026-02-08 06:14:43 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:14:44 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:14:45 | INFO     | core.order_executor:place_market_order | Market BUY 7.793600 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:14:46 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:14:47 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:14:47 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:14:47 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 31.0% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 62.9%
+2026-02-08 06:15:17 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.01 (-0.03%)
+2026-02-08 06:15:17 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.01 (-0.03%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:15:19 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:15:20 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:15:20 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.6% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 63.3%
+2026-02-08 06:15:51 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:15:51 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:15:51 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:15:51 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:15:52 | INFO     | core.order_executor:place_market_order | Market BUY 7.797700 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:15:53 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:15:54 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:15:54 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:15:54 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.3% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 63.6%
+2026-02-08 06:16:25 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.06%)
+2026-02-08 06:16:25 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.06%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:16:25 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:16:25 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:16:25 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.1% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 64.0%
+2026-02-08 06:16:56 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:16:56 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:16:56 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:16:56 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:16:57 | INFO     | core.order_executor:place_market_order | Market BUY 7.799400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:16:58 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:16:59 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:16:59 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:16:59 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.8% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 64.2%
+2026-02-08 06:17:30 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.05%)
+2026-02-08 06:17:30 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.05%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:17:30 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:17:30 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:17:30 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.5% | rsi_mean_reversion: 3.0% | bollinger_breakout: 3.0% | vwap_reversion: 64.5%
+2026-02-08 06:18:02 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:18:03 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0185, VWAP=1.37)
+2026-02-08 06:18:03 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:18:04 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:18:05 | INFO     | core.order_executor:place_market_order | Market BUY 7.797400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:18:06 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:18:07 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:18:07 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:18:07 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.3% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 64.8%
+2026-02-08 06:18:38 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.04%)
+2026-02-08 06:18:38 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.04%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:18:38 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:18:38 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0185, VWAP=1.37)
+2026-02-08 06:18:38 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.0% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 65.1%
+2026-02-08 06:19:08 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:19:08 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0185, VWAP=1.37)
+2026-02-08 06:19:08 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:19:09 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:19:10 | INFO     | core.order_executor:place_market_order | Market BUY 7.799100 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:19:11 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:19:12 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:19:12 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:19:12 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 28.7% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 65.4%
+2026-02-08 06:19:42 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.01%)
+2026-02-08 06:19:42 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.01%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:19:42 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:19:42 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0185, VWAP=1.37)
+2026-02-08 06:19:42 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 28.6% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 65.6%
+2026-02-08 06:20:13 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:20:13 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0185, VWAP=1.37)
+2026-02-08 06:20:13 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:20:13 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:20:14 | INFO     | core.order_executor:place_market_order | Market BUY 7.799400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:20:15 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:20:16 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:20:16 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:20:16 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 28.5% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 65.7%
+2026-02-08 06:20:47 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.01 (-0.03%)
+2026-02-08 06:20:47 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.01 (-0.03%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:20:49 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:20:50 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.17) — Price below VWAP (dev=-0.0175, VWAP=1.37)
+2026-02-08 06:20:50 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 28.7% | rsi_mean_reversion: 2.9% | bollinger_breakout: 2.9% | vwap_reversion: 65.6%
+2026-02-08 06:21:20 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:21:20 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.17) — Price below VWAP (dev=-0.0175, VWAP=1.37)
+2026-02-08 06:21:20 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:21:21 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:21:22 | INFO     | core.order_executor:place_market_order | Market BUY 7.800800 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:21:23 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:21:24 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:21:24 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:21:24 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 28.8% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 65.6%
+2026-02-08 06:21:54 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.05%)
+2026-02-08 06:21:54 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.05%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:21:54 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:21:54 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.17) — Price below VWAP (dev=-0.0175, VWAP=1.37)
+2026-02-08 06:21:54 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.4% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 65.0%
+2026-02-08 06:22:25 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:22:26 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.17) — Price below VWAP (dev=-0.0175, VWAP=1.37)
+2026-02-08 06:22:26 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:22:27 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:22:28 | INFO     | core.order_executor:place_market_order | Market BUY 7.806100 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:22:29 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:22:30 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:22:30 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:22:30 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 29.9% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 64.5%
+2026-02-08 06:23:01 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.01 (0.02%)
+2026-02-08 06:23:01 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.01 (0.02%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:23:01 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:23:01 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.17) — Price below VWAP (dev=-0.0175, VWAP=1.37)
+2026-02-08 06:23:01 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 30.6% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 63.8%
+2026-02-08 06:23:33 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:23:34 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:23:34 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:23:35 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:23:36 | INFO     | core.order_executor:place_market_order | Market BUY 7.804300 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:23:37 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:23:38 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:23:38 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:23:38 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 31.3% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 63.2%
+2026-02-08 06:24:08 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:24:08 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:24:08 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:24:08 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:24:08 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.0% | rsi_mean_reversion: 2.8% | bollinger_breakout: 2.8% | vwap_reversion: 62.5%
+2026-02-08 06:24:39 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:24:39 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:24:39 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:24:40 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:24:41 | INFO     | core.order_executor:place_market_order | Market BUY 7.803700 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:24:42 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:24:43 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:24:43 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:24:43 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.7% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 61.8%
+2026-02-08 06:25:13 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.02 (0.06%)
+2026-02-08 06:25:13 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.02 (0.06%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:25:13 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:25:13 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:25:13 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.5% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 62.1%
+2026-02-08 06:25:44 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:25:44 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:25:44 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:25:44 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:25:46 | INFO     | core.order_executor:place_market_order | Market BUY 7.799400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:25:46 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:25:47 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:25:47 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:25:47 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.3% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 62.3%
+2026-02-08 06:26:18 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.00 (-0.00%)
+2026-02-08 06:26:18 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.00 (-0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:26:19 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:26:21 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0173, VWAP=1.37)
+2026-02-08 06:26:21 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.6% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 62.0%
+2026-02-08 06:26:51 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:26:51 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0173, VWAP=1.37)
+2026-02-08 06:26:51 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:26:52 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:26:53 | INFO     | core.order_executor:place_market_order | Market BUY 7.798500 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:26:53 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:26:54 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:26:54 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:26:54 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 32.8% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 61.8%
+2026-02-08 06:27:25 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:27:25 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:27:25 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:27:25 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0173, VWAP=1.37)
+2026-02-08 06:27:25 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 33.6% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 61.0%
+2026-02-08 06:27:55 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:27:55 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0173, VWAP=1.37)
+2026-02-08 06:27:55 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:27:56 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:27:57 | INFO     | core.order_executor:place_market_order | Market BUY 7.795900 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:27:58 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:27:59 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:27:59 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:27:59 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 34.4% | rsi_mean_reversion: 2.7% | bollinger_breakout: 2.7% | vwap_reversion: 60.3%
+2026-02-08 06:28:30 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.01 (-0.03%)
+2026-02-08 06:28:30 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.01 (-0.03%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:28:30 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:28:30 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0173, VWAP=1.37)
+2026-02-08 06:28:30 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 35.7% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 59.1%
+2026-02-08 06:29:02 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:29:04 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0172, VWAP=1.37)
+2026-02-08 06:29:04 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:29:04 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:29:05 | INFO     | core.order_executor:place_market_order | Market BUY 7.799400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:29:06 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:29:08 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:29:08 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:29:08 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 36.8% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 57.9%
+2026-02-08 06:29:38 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.01%)
+2026-02-08 06:29:38 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.01%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:29:38 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:29:38 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0172, VWAP=1.37)
+2026-02-08 06:29:38 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 37.9% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 56.8%
+2026-02-08 06:30:09 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:30:10 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0172, VWAP=1.37)
+2026-02-08 06:30:10 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:30:11 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:30:12 | INFO     | core.order_executor:place_market_order | Market BUY 7.803700 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:30:13 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:30:14 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:30:14 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:30:14 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 38.9% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 55.9%
+2026-02-08 06:30:45 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.01 (0.04%)
+2026-02-08 06:30:45 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.01 (0.04%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:30:45 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:30:45 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0172, VWAP=1.37)
+2026-02-08 06:30:45 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 40.2% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 54.6%
+2026-02-08 06:31:15 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:31:15 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.15) — Price below VWAP (dev=-0.0172, VWAP=1.37)
+2026-02-08 06:31:15 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:31:15 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:31:17 | INFO     | core.order_executor:place_market_order | Market BUY 7.800300 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:31:17 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:31:18 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:31:18 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:31:18 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 41.4% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 53.5%
+2026-02-08 06:31:49 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:31:49 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:31:50 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:31:51 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.16) — Price below VWAP (dev=-0.0174, VWAP=1.37)
+2026-02-08 06:31:51 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 42.8% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 52.0%
+2026-02-08 06:32:22 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:32:22 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.16) — Price below VWAP (dev=-0.0174, VWAP=1.37)
+2026-02-08 06:32:22 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:32:22 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:32:23 | INFO     | core.order_executor:place_market_order | Market BUY 7.807500 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:32:24 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:32:25 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:32:25 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:32:25 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 44.1% | rsi_mean_reversion: 2.6% | bollinger_breakout: 2.6% | vwap_reversion: 50.8%
+2026-02-08 06:32:56 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.00 (-0.00%)
+2026-02-08 06:32:56 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.00 (-0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:32:56 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:32:56 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.16) — Price below VWAP (dev=-0.0174, VWAP=1.37)
+2026-02-08 06:32:56 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.2% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 49.7%
+2026-02-08 06:33:26 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:33:26 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.16) — Price below VWAP (dev=-0.0174, VWAP=1.37)
+2026-02-08 06:33:26 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:33:27 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:33:28 | INFO     | core.order_executor:place_market_order | Market BUY 7.809000 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:33:29 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:33:30 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:33:30 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:33:30 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 46.2% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 48.7%
+2026-02-08 06:34:00 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.01%)
+2026-02-08 06:34:00 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.01%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:34:00 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:34:00 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.16) — Price below VWAP (dev=-0.0174, VWAP=1.37)
+2026-02-08 06:34:00 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 47.2% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 47.8%
+2026-02-08 06:34:32 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:34:33 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:34:33 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:34:34 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:34:35 | INFO     | core.order_executor:place_market_order | Market BUY 7.809500 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:34:36 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:34:37 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:34:37 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:34:37 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 48.0% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 47.0%
+2026-02-08 06:35:07 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.00 (-0.00%)
+2026-02-08 06:35:07 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.00 (-0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:35:07 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:35:07 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:35:07 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 48.4% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 46.6%
+2026-02-08 06:35:37 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:35:37 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:35:37 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:35:38 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:35:39 | INFO     | core.order_executor:place_market_order | Market BUY 7.809000 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:35:40 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:35:41 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:35:41 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:35:41 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 48.8% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 46.2%
+2026-02-08 06:36:11 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.02 (0.04%)
+2026-02-08 06:36:11 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.02 (0.04%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:36:11 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:36:11 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:36:11 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 47.4% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 47.7%
+2026-02-08 06:36:42 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:36:42 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.23) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:36:42 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:36:42 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:36:44 | INFO     | core.order_executor:place_market_order | Market BUY 7.804600 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:36:45 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:36:46 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:36:46 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:36:46 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 46.1% | rsi_mean_reversion: 2.5% | bollinger_breakout: 2.5% | vwap_reversion: 49.0%
+2026-02-08 06:37:16 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.02 (-0.06%)
+2026-02-08 06:37:16 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.02 (-0.06%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:37:18 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:37:19 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.19) — Price below VWAP (dev=-0.0179, VWAP=1.37)
+2026-02-08 06:37:19 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.2% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 50.0%
+2026-02-08 06:37:49 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:37:51 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.19) — Price below VWAP (dev=-0.0179, VWAP=1.37)
+2026-02-08 06:37:51 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:37:51 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:37:52 | INFO     | core.order_executor:place_market_order | Market BUY 7.809000 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:37:53 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:37:54 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:37:54 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:37:54 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 44.3% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 50.8%
+2026-02-08 06:38:24 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:38:24 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:38:24 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:38:24 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.19) — Price below VWAP (dev=-0.0179, VWAP=1.37)
+2026-02-08 06:38:24 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 43.6% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 51.6%
+2026-02-08 06:38:55 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:38:55 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.19) — Price below VWAP (dev=-0.0179, VWAP=1.37)
+2026-02-08 06:38:55 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 3x | Strategy: vwap_reversion
+2026-02-08 06:38:55 | INFO     | core.order_executor:set_leverage | Leverage set to 3x for DOT (isolated)
+2026-02-08 06:38:56 | INFO     | core.order_executor:place_market_order | Market BUY 7.806400 DOT @ ~$1.35 ($10.50 notional) — ok
+2026-02-08 06:38:57 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:38:58 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:38:58 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.35 | SL: $1.32 | TP: $1.40
+2026-02-08 06:38:58 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 42.9% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 52.2%
+2026-02-08 06:39:29 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.01 (-0.03%)
+2026-02-08 06:39:29 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.01 (-0.03%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:39:29 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:39:29 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.19) — Price below VWAP (dev=-0.0179, VWAP=1.37)
+2026-02-08 06:39:29 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 43.2% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 52.1%
+2026-02-08 06:40:01 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:40:02 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:40:02 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:40:03 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:40:04 | INFO     | core.order_executor:place_market_order | Market BUY 7.806600 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:40:05 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:40:06 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:40:06 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:40:06 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 43.3% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 51.9%
+2026-02-08 06:40:37 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:40:37 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:40:37 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:40:37 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:40:37 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 43.8% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 51.5%
+2026-02-08 06:41:07 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:41:07 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:41:07 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:41:08 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:41:09 | INFO     | core.order_executor:place_market_order | Market BUY 7.808400 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:41:09 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:41:10 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:41:10 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:41:10 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 44.2% | rsi_mean_reversion: 2.4% | bollinger_breakout: 2.4% | vwap_reversion: 51.1%
+2026-02-08 06:41:41 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $-0.01 (-0.02%)
+2026-02-08 06:41:41 | INFO     | core.engine:_record_closed_trade | ❌ Trade closed: BUY DOT | PnL: $-0.01 (-0.02%) | Reason: sl_tp_triggered | Duration: 31s
+2026-02-08 06:41:41 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:41:41 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:41:41 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.1% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 50.2%
+2026-02-08 06:42:11 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:42:11 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.21) — Price below VWAP (dev=-0.0181, VWAP=1.37)
+2026-02-08 06:42:11 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:42:12 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:42:13 | INFO     | core.order_executor:place_market_order | Market BUY 7.810100 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:42:14 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:42:15 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:42:15 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:42:15 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.9% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 49.4%
+2026-02-08 06:42:46 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.02 (0.05%)
+2026-02-08 06:42:46 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.02 (0.05%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:42:47 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:42:49 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.25) — Price below VWAP (dev=-0.0187, VWAP=1.37)
+2026-02-08 06:42:49 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 46.3% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 49.0%
+2026-02-08 06:43:19 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:43:19 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.25) — Price below VWAP (dev=-0.0187, VWAP=1.37)
+2026-02-08 06:43:19 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:43:19 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:43:21 | INFO     | core.order_executor:place_market_order | Market BUY 7.815400 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:43:22 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:43:23 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:43:23 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:43:23 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 46.7% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 48.7%
+2026-02-08 06:43:53 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.01 (0.03%)
+2026-02-08 06:43:53 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.01 (0.03%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:43:53 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:43:53 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.25) — Price below VWAP (dev=-0.0187, VWAP=1.37)
+2026-02-08 06:43:53 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 46.2% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 49.1%
+2026-02-08 06:44:24 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:44:24 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.25) — Price below VWAP (dev=-0.0187, VWAP=1.37)
+2026-02-08 06:44:24 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:44:24 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:44:26 | INFO     | core.order_executor:place_market_order | Market BUY 7.811000 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:44:27 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:44:28 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:44:28 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:44:28 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.9% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 49.5%
+2026-02-08 06:44:58 | INFO     | core.learning:record_trade | Trade recorded: vwap_reversion | DOT | PnL: $0.00 (0.00%)
+2026-02-08 06:44:58 | INFO     | core.engine:_record_closed_trade | ✅ Trade closed: BUY DOT | PnL: $0.00 (0.00%) | Reason: sl_tp_triggered | Duration: 30s
+2026-02-08 06:44:58 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:44:58 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.25) — Price below VWAP (dev=-0.0187, VWAP=1.37)
+2026-02-08 06:44:58 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 45.0% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 50.4%
+2026-02-08 06:45:30 | ERROR    | core.market_data:get_candles | Error fetching candles for SHIB: 'SHIB'
+2026-02-08 06:45:33 | INFO     | core.engine:_generate_signals | Signal: vwap_reversion → BUY DOT (strength=0.22) — Price below VWAP (dev=-0.0184, VWAP=1.37)
+2026-02-08 06:45:33 | INFO     | core.engine:_process_signal | EXECUTING: BUY DOT | Size: $10.50 | Leverage: 4x | Strategy: vwap_reversion
+2026-02-08 06:45:33 | INFO     | core.order_executor:set_leverage | Leverage set to 4x for DOT (isolated)
+2026-02-08 06:45:35 | INFO     | core.order_executor:place_market_order | Market BUY 7.807500 DOT @ ~$1.34 ($10.50 notional) — ok
+2026-02-08 06:45:36 | INFO     | core.order_executor:place_stop_loss | Stop-loss set for DOT: trigger @ $1.32
+2026-02-08 06:45:37 | INFO     | core.order_executor:place_take_profit | Take-profit set for DOT: trigger @ $1.40
+2026-02-08 06:45:37 | INFO     | core.engine:_process_signal | Position opened: BUY DOT @ $1.34 | SL: $1.32 | TP: $1.40
+2026-02-08 06:45:37 | INFO     | core.learning:adjust_weights | Strategy weights adjusted: ema_crossover: 44.2% | rsi_mean_reversion: 2.3% | bollinger_breakout: 2.3% | vwap_reversion: 51.2%

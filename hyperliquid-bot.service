@@ -1,0 +1,32 @@
+# Systemd service for Hyperliquid Trading Bot
+# Install: sudo cp hyperliquid-bot.service /etc/systemd/system/
+# Enable: sudo systemctl enable --now hyperliquid-bot
+# Logs: journalctl -u hyperliquid-bot -f
+
+[Unit]
+Description=Hyperliquid Autonomous Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/hyperliquid-bot
+ExecStart=/opt/hyperliquid-bot/.venv/bin/python /opt/hyperliquid-bot/main.py --config /opt/hyperliquid-bot/config/config.yaml
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Graceful shutdown: send SIGTERM, wait 30s, then SIGKILL
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/hyperliquid-bot/data /opt/hyperliquid-bot/logs
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+{
+  "open_positions": [
+    {
+      "symbol": "DOT",
+      "strategy": "vwap_reversion",
+      "side": "buy",
+      "entry_price": 1.34485,
+      "entry_time": 1770533137.2553086,
+      "size_tokens": 7.8075,
+      "size_usd": 10.5,
+      "leverage": 4,
+      "stop_loss": 1.317953,
+      "take_profit": 1.398644
+    }
+  ],
+  "pending_signals": [],
+  "last_heartbeat": 1770533137.2560964,
+  "daily_pnl": 0,
+  "session_start_equity": 96.11441,
+  "is_halted": false
+}

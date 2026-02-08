@@ -1,0 +1,186 @@
+# =============================================================================
+# Hyperliquid Trading Bot Configuration
+# =============================================================================
+# IMPORTANT: Copy this file to config.yaml and fill in your credentials.
+# Never commit config.yaml to version control.
+# =============================================================================
+
+# --- Hyperliquid API Credentials ---
+api:
+  # Your Hyperliquid wallet private key (hex string, no 0x prefix)
+  private_key: "YOUR_PRIVATE_KEY_HERE"
+  # Use testnet for paper trading first
+  use_testnet: true
+  # API base URLs (typically no change needed)
+  mainnet_url: "https://api.hyperliquid.xyz"
+  testnet_url: "https://api.hyperliquid-testnet.xyz"
+
+# --- Global Trading Parameters ---
+trading:
+  # Maximum leverage allowed (hard cap, never exceeded)
+  max_leverage: 15
+  # Default leverage if strategy doesn't specify
+  default_leverage: 5
+  # Maximum percentage of account equity per single position
+  max_position_pct: 0.10  # 10%
+  # Maximum number of concurrent open positions
+  max_concurrent_positions: 5
+  # Maximum daily drawdown before halting (percentage of starting equity)
+  max_daily_drawdown_pct: 0.05  # 5%
+  # Minimum time between trades on the same asset (seconds)
+  min_trade_interval: 60
+  # Order type: "limit" or "market"
+  default_order_type: "market"
+  # Slippage tolerance for market orders (percentage)
+  slippage_tolerance_pct: 0.002  # 0.2%
+
+# --- Asset Configuration ---
+# Minimum trade sizes per asset on Hyperliquid (in USD notional)
+# Update these based on Hyperliquid's current minimums
+assets:
+  BTC:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.1
+    max_leverage: 15
+  ETH:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.01
+    max_leverage: 15
+  SOL:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.001
+    max_leverage: 15
+  DOGE:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.00001
+    max_leverage: 15
+  ARB:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.0001
+    max_leverage: 15
+  AVAX:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.001
+    max_leverage: 15
+  LINK:
+    enabled: true
+    min_size_usd: 10.0
+    tick_size: 0.001
+    max_leverage: 15
+  WIF:
+    enabled: false
+    min_size_usd: 10.0
+    tick_size: 0.0001
+    max_leverage: 10
+
+# --- Strategy Configuration ---
+strategies:
+  ema_crossover:
+    enabled: true
+    weight: 0.30      # Capital allocation weight
+    timeframe: "5m"
+    fast_period: 9
+    slow_period: 21
+    signal_period: 7
+    volume_confirmation: true
+    volume_threshold: 1.5  # Volume must be 1.5x average
+    assets: ["BTC", "ETH", "SOL"]
+
+  rsi_mean_reversion:
+    enabled: true
+    weight: 0.25
+    timeframe: "15m"
+    rsi_period: 14
+    oversold: 30
+    overbought: 70
+    trend_filter_period: 50  # EMA period for trend filter
+    assets: ["BTC", "ETH", "SOL", "AVAX"]
+
+  bollinger_breakout:
+    enabled: true
+    weight: 0.25
+    timeframe: "15m"
+    bb_period: 20
+    bb_std: 2.0
+    confirmation_candles: 2
+    assets: ["BTC", "ETH", "SOL", "LINK"]
+
+  vwap_reversion:
+    enabled: true
+    weight: 0.20
+    timeframe: "5m"
+    deviation_threshold: 0.015  # 1.5% away from VWAP
+    reversion_target: 0.005     # Target 0.5% reversion
+    assets: ["BTC", "ETH"]
+
+# --- Risk Management ---
+risk:
+  # Stop-loss settings
+  default_stop_loss_pct: 0.02  # 2% stop-loss
+  trailing_stop_enabled: true
+  trailing_stop_pct: 0.015     # 1.5% trailing stop
+
+  # Take-profit settings
+  default_take_profit_pct: 0.04  # 4% take-profit (2:1 R:R)
+  partial_take_profit_enabled: true
+  partial_tp_levels:
+    - pct: 0.02   # At 2% profit
+      close_pct: 0.33  # Close 33% of position
+    - pct: 0.04   # At 4% profit
+      close_pct: 0.50  # Close 50% of remaining
+
+  # Position correlation limit
+  max_correlated_positions: 3
+  correlation_threshold: 0.7
+
+# --- Learning Module ---
+learning:
+  enabled: true
+  # Rolling window for performance evaluation (number of trades)
+  evaluation_window: 50
+  # Minimum trades before adjusting weights
+  min_trades_for_adjustment: 20
+  # How aggressively to shift weights (0-1, higher = more aggressive)
+  adjustment_speed: 0.1
+  # Walk-forward optimization interval (hours)
+  optimization_interval_hours: 24
+  # Parameter bounds for optimization
+  param_bounds:
+    ema_fast: [5, 15]
+    ema_slow: [15, 50]
+    rsi_period: [10, 20]
+    rsi_oversold: [20, 35]
+    rsi_overbought: [65, 80]
+    bb_period: [15, 30]
+    bb_std: [1.5, 3.0]
+
+# --- Logging & Monitoring ---
+logging:
+  level: "INFO"   # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_dir: "logs"
+
+  # Trade journal (CSV export of all trades)
+  trade_journal_enabled: true
+  trade_journal_path: "data/trade_journal.csv"
+  # Performance metrics export interval (minutes)
+  metrics_interval: 60
+
+# --- Auto-Start & Recovery ---
+system:
+  # State persistence for crash recovery
+  state_file: "data/bot_state.json"
+  # Heartbeat interval (seconds)
+  heartbeat_interval: 30
+  # Maximum retries for API calls
+  max_api_retries: 3
+  # Retry delay (seconds, with exponential backoff)
+  retry_base_delay: 2
+  # Graceful shutdown timeout (seconds)
+  shutdown_timeout: 30
